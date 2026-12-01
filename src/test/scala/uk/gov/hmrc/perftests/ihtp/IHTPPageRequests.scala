@@ -157,17 +157,38 @@ object IHTPPageRequests extends BaseRequest {
       .formParam("dateOfDeath.year", "2025": Expression[String])
       .check(status.is(303))
       .check(
-        header(locationHeaderExpr).is(s"$route/pr-individual-or-organisation": String)
+        header(locationHeaderExpr).is(s"$route/who-represents-estate": String)
+      )
+
+  def getWhoIsRepresentingTheEstatePage: HttpRequestBuilder =
+    http("Navigate to Who is representing the estate of Deceased? Page")
+      .get(s"$baseUrl$route/who-represents-estate": String)
+      .check(status.is(200))
+      .check(saveCsrfToken())
+
+  def postWhoIsRepresentingTheEstatePage(estateRepresentative: String): HttpRequestBuilder =
+    http("Post Who is representing the estate of Deceased? Page")
+      .post(s"$baseUrl$route/who-represents-estate": String)
+      .formParam("csrfToken", csrfTokenExpr)
+      .formParam("value", estateRepresentative: Expression[String])
+      .check(status.is(303))
+      .check(
+        header(locationHeaderExpr).is(
+          estateRepresentative match {
+            case "02"   => s"$route/pr-individual-or-organisation"
+            case "01" => s"$route/pr-individual-or-organisation"
+          }
+        )
       )
 
   def getPrIndividualOrOrganisationPage: HttpRequestBuilder =
-    http("Navigate to Is the personal representative (PR) an individual or a member of an organisation Page")
+    http("Navigate to Is the PR an individual or a member of an organisation Page")
       .get(s"$baseUrl$route/pr-individual-or-organisation": String)
       .check(status.is(200))
       .check(saveCsrfToken())
 
   def postPrIndividualOrOrganisationPage(lprType: String): HttpRequestBuilder =
-    http("Post Is the personal representative (PR) an individual or a member of an organisation Page")
+    http("Post Is the PR an individual or a member of an organisation Page")
       .post(s"$baseUrl$route/pr-individual-or-organisation": String)
       .formParam("csrfToken", csrfTokenExpr)
       .formParam("value", lprType: Expression[String])

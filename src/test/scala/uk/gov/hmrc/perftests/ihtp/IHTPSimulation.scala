@@ -17,11 +17,9 @@
 package uk.gov.hmrc.perftests.ihtp
 
 import io.gatling.core.Predef.pause
-import io.gatling.core.action.builder.PauseBuilder
 
 import scala.concurrent.duration.*
 import uk.gov.hmrc.performance.simulation.PerformanceTestRunner
-import uk.gov.hmrc.perftests.ihtp.IHTPPSPPageRequests.*
 import uk.gov.hmrc.perftests.ihtp.IHTPPageRequests.*
 import uk.gov.hmrc.perftests.ihtp.TestOnlyRequests.*
 
@@ -48,6 +46,8 @@ class IHTPSimulation extends PerformanceTestRunner {
     postEnterNationalInsuranceNumberPage(), pauseTest,
     getEnterBirthDeathDatePage, pauseTest,
     postEnterBirthDeathDatePage, pauseTest,
+    getWhoIsRepresentingTheEstatePage, pauseTest,
+    postWhoIsRepresentingTheEstatePage("02"), pauseTest,
     getPrIndividualOrOrganisationPage, pauseTest,
     postPrIndividualOrOrganisationPage("organisation"), pauseTest,
     getPrOrganisationNamePage, pauseTest,
